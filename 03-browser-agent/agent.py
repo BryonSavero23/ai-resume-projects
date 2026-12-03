@@ -24,7 +24,8 @@ from browser import Browser  # noqa: E402
 MAX_STEPS = 12
 
 SYSTEM = """You control a web browser to complete the user's goal. Each turn you see the current page:
-its URL, a numbered list of clickable/typable ELEMENTS, and the start of the page text.
+its URL, a numbered list of clickable/typable ELEMENTS (the most relevant ones; "(menu)" marks
+navigation links), and the start of the page text. "scroll" reveals more elements further down.
 
 Reply with ONE action as JSON:
   {"thought": "<short reasoning>", "action": "click",  "id": <element number>}
@@ -123,7 +124,7 @@ def run_agent(goal: str, start_url: str = "https://www.google.com", headless: bo
         browser.goto(start_url)
         for n in range(1, MAX_STEPS + 1):
             t0 = time.time()
-            obs = browser.observe()
+            obs = browser.observe(goal)
             url = browser.page.url
             warning = ""
             last = run.steps[-1] if run.steps else None

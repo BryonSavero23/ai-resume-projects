@@ -8,40 +8,90 @@ The model answers with an element number ("click 7"), and we act on that element
 This is the same idea as the accessibility-tree mode of larger browser agents.
 """
 import os
+import re
 
 from playwright.sync_api import Error as PWError
 from playwright.sync_api import sync_playwright
 
-MAX_ELEMENTS = 50
+MAX_ELEMENTS = 40
 MAX_TEXT_CHARS = 1200
 
-# Injected JS: tag every visible interactive element with data-agent-id and describe it.
+# Injected JS: tag EVERY visible interactive element with data-agent-id and describe it.
+# Python then decides which ones to show the model (see _select).
 _SCAN = r"""
-(maxN) => {
+() => {
   document.querySelectorAll('[data-agent-id]').forEach(e => e.removeAttribute('data-agent-id'));
   const sel = 'a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=link], summary';
   const out = []; const seen = new Set();
   for (const el of document.querySelectorAll(sel)) {
     const r = el.getBoundingClientRect(), st = getComputedStyle(el);
     if (r.width < 2 || r.height < 2 || st.visibility === 'hidden' || st.display === 'none') continue;
-    let label = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') ||
-                 el.getAttribute('placeholder') || el.value || el.getAttribute('alt') || '').trim();
-    label = label.replace(/\s+/g, ' ').slice(0, 80);
+    const text = (el.innerText || '').trim(), title = (el.getAttribute('title') || '').trim();
+    const cut = /(\.\.\.|…)$/.test(text);              // "A Light in the Att..." -> use full title
+    let label = ((title && (cut || title.length > text.length)) ? title : text) || el.getAttribute('aria-label') ||
+                el.getAttribute('placeholder') || el.value || el.getAttribute('alt') || '';
+    label = label.replace(/\s+/g, ' ').trim().slice(0, 80);
     const tag = el.tagName.toLowerCase();
     const kind = tag === 'a' ? 'link' : tag === 'input' ? `input[${el.type}]` : tag;
     if (!label && !kind.startsWith('input') && tag !== 'textarea') continue;
     const key = kind + '|' + label;
-    if (tag === 'a' && seen.has(key)) continue;   // skip duplicate links (menus repeated in footers)
+    const isField = kind.startsWith('input') || tag === 'textarea' || tag === 'select';
+    if (!isField && seen.has(key)) continue;    // skip repeats: 20x "Add to basket", footer menus...
     seen.add(key);
     const id = out.length + 1;
     el.setAttribute('data-agent-id', id);
     if (tag === 'a') el.removeAttribute('target');   // keep the agent in ONE tab
-    out.push({id, kind, label});
-    if (out.length >= maxN) break;
+    out.push({id, kind, label,
+              chrome: !!el.closest('nav, header, footer, aside, [role=navigation], .side_categories, .breadcrumb'),
+              below: r.bottom >= 0});           // at or below the current scroll position
+    if (out.length >= 600) break;
   }
   return out;
 }
 """
+
+# Main-content text: prefer <main>/<article>, fall back to body.
+_TEXT = r"""
+() => {
+  const c = [...document.querySelectorAll('main, article, [role=main], #content, .content, .page_inner')]
+            .sort((a, b) => b.innerText.length - a.innerText.length)[0];
+  return (c && c.innerText.length > 200 ? c : document.body).innerText;
+}
+"""
+
+_STOP = set("""a an the of to in on for and or is are be by with find open go show tell me my
+what which who how page book books its it this that from get""".split())
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in _STOP and len(w) > 1}
+
+
+def _select(elements: list[dict], goal: str, limit: int = MAX_ELEMENTS) -> list[dict]:
+    """Choose which elements the model sees. Order of priority:
+    1. elements whose label shares words with the goal   (the thing we're looking for)
+    2. main-content elements at/below the scroll position (what's on screen now)
+    3. input boxes                                       (search is often the shortcut)
+    4. navigation/menu/footer links                      (least useful, often 50+ of them)"""
+    gw = _words(goal)
+
+    def overlap(e):
+        lw = _words(e["label"])
+        return len(gw & lw) / max(1, len(lw)) if gw and lw else 0.0
+
+    matches = sorted((e for e in elements if overlap(e) > 0), key=overlap, reverse=True)[:15]
+    content = [e for e in elements if not e["chrome"] and e["below"]]
+    inputs = [e for e in elements if e["kind"].startswith(("input", "textarea", "select"))]
+    chrome = [e for e in elements if e["chrome"]]
+    chosen, ids = [], set()
+    for group in (matches, content, inputs, chrome):
+        for e in group:
+            if len(chosen) >= limit:
+                break
+            if e["id"] not in ids:
+                chosen.append(e)
+                ids.add(e["id"])
+    return sorted(chosen, key=lambda e: e["id"])     # back to page order for readability
 
 
 class Browser:
@@ -57,15 +107,18 @@ class Browser:
         self.elements: list[dict] = []
 
     # ---------------------------------------------------------------- observe
-    def observe(self) -> str:
+    def observe(self, goal: str = "") -> str:
         try:
             self.page.wait_for_load_state("domcontentloaded", timeout=10_000)
         except PWError:
             pass
-        self.elements = self.page.evaluate(_SCAN, MAX_ELEMENTS)
-        text = " ".join(self.page.inner_text("body").split())[:MAX_TEXT_CHARS]
-        lines = [f"URL: {self.page.url}", f"TITLE: {self.page.title()}", "", "ELEMENTS:"]
-        lines += [f"[{e['id']}] {e['kind']}: {e['label']}" for e in self.elements]
+        all_elements = self.page.evaluate(_SCAN)
+        self.elements = _select(all_elements, goal)
+        text = " ".join(self.page.evaluate(_TEXT).split())[:MAX_TEXT_CHARS]
+        lines = [f"URL: {self.page.url}", f"TITLE: {self.page.title()}", "",
+                 f"ELEMENTS ({len(self.elements)} of {len(all_elements)} shown):"]
+        lines += [f"[{e['id']}] {e['kind']}: {e['label']}" + ("  (menu)" if e["chrome"] else "")
+                  for e in self.elements]
         lines += ["", f"PAGE TEXT (start): {text}"]
         return "\n".join(lines)
 

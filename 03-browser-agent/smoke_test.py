@@ -14,8 +14,8 @@ except ImportError:
 b = Browser(headless=False)
 try:
     b.goto("https://books.toscrape.com")
-    obs = b.observe()
-    print(obs[:900])
+    obs = b.observe("Find the price of the book Sharp Objects")
+    print(obs[:1600])
     print(f"\n✅ Browser works: found {len(b.elements)} interactive elements.")
 finally:
     b.close()
