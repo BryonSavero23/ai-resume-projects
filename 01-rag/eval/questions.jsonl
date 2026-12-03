@@ -1,0 +1,40 @@
+{"question": "How many days of paternity leave am I entitled to?", "sections": ["60FA"], "style": "formal"}
+{"question": "my wife just gave birth, do i get time off?", "sections": ["60FA"], "style": "casual"}
+{"question": "How long is maternity leave?", "sections": ["37"], "style": "formal"}
+{"question": "can my boss sack me while im pregnant", "sections": ["41A"], "style": "casual"}
+{"question": "Can I return to work before my maternity leave ends?", "sections": ["37"], "style": "formal"}
+{"question": "How many days of annual leave do I get?", "sections": ["60E"], "style": "formal"}
+{"question": "how many paid sick days per year", "sections": ["60F"], "style": "casual"}
+{"question": "How many days of hospitalisation leave am I entitled to?", "sections": ["60F"], "style": "formal"}
+{"question": "How many public holidays are employees entitled to?", "sections": ["60D"], "style": "formal"}
+{"question": "if i work on a public holiday how much do i get paid", "sections": ["60D"], "style": "casual"}
+{"question": "What is the overtime pay rate?", "sections": ["60A"], "style": "formal"}
+{"question": "whats the max hours i can work per week", "sections": ["60A"], "style": "casual"}
+{"question": "Is my employer required to give me a rest day every week?", "sections": ["59"], "style": "formal"}
+{"question": "how much do i get if i work on my off day", "sections": ["60"], "style": "casual"}
+{"question": "What is the maximum number of hours a shift worker can work in one day?", "sections": ["60C"], "style": "formal"}
+{"question": "When must my employer pay my salary?", "sections": ["19"], "style": "formal"}
+{"question": "boss is late paying my salary, whats the deadline", "sections": ["19"], "style": "casual"}
+{"question": "What deductions can an employer make from my wages?", "sections": ["24"], "style": "formal"}
+{"question": "Can my employer give me a salary advance?", "sections": ["22"], "style": "formal"}
+{"question": "How much notice is required to terminate an employment contract?", "sections": ["12"], "style": "formal"}
+{"question": "i want to quit, how many weeks notice must i give", "sections": ["12"], "style": "casual"}
+{"question": "Can I be dismissed for misconduct without notice?", "sections": ["14"], "style": "formal"}
+{"question": "Can I apply for a flexible working arrangement?", "sections": ["60P", "60Q"], "style": "formal"}
+{"question": "how long does my boss have to reply to my work from home request", "sections": ["60Q"], "style": "casual"}
+{"question": "How do I make a sexual harassment complaint?", "sections": ["81B", "81D"], "style": "formal"}
+{"question": "what must my company do after i report sexual harassment", "sections": ["81B", "81C"], "style": "casual"}
+{"question": "Is discrimination in employment prohibited?", "sections": ["69F"], "style": "formal"}
+{"question": "my employer didnt pay me, can i complain to the labour department", "sections": ["69"], "style": "casual"}
+{"question": "Who does the Employment Act apply to?", "sections": ["1", "First Schedule"], "style": "formal"}
+{"question": "can my company replace me with a foreign worker", "sections": ["60M"], "style": "casual"}
+{"question": "Am I entitled to termination or lay-off benefits?", "sections": ["60J"], "style": "formal"}
+{"question": "What is the penalty for an employer who does not pay overtime?", "sections": ["100"], "style": "formal"}
+{"question": "Does my employment contract need to be in writing?", "sections": ["10"], "style": "formal"}
+{"question": "how long must my employer keep employee records", "sections": ["61"], "style": "casual"}
+{"question": "What does the Act say about forced labour?", "sections": ["90B"], "style": "formal"}
+{"question": "Can I apply for exam leave?", "sections": [], "style": "not_covered"}
+{"question": "What is the minimum wage in Malaysia?", "sections": [], "style": "not_covered"}
+{"question": "How many days of compassionate leave do I get when a family member dies?", "sections": [], "style": "not_covered"}
+{"question": "How many days of marriage leave am I entitled to?", "sections": [], "style": "not_covered"}
+{"question": "What income tax rate applies to my salary?", "sections": [], "style": "not_covered"}

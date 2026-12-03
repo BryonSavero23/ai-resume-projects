@@ -1,0 +1,5 @@
+ollama>=0.4
+python-dotenv
+numpy
+pypdf
+langgraph
