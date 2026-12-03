@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="AI Engineering Portfolio — RAG, multi-agent and browser agent, fully local and measured">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#151a33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c9cff"/>
+      <stop offset="1" stop-color="#3ee0b0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="64" y="112" font-size="20" font-weight="600" letter-spacing="4" fill="#7c9cff">AI ENGINEERING PORTFOLIO</text>
+    <text x="64" y="166" font-size="44" font-weight="700" fill="#ffffff">RAG · Multi-agent · Browser agent</text>
+    <rect x="64" y="186" width="120" height="4" rx="2" fill="url(#accent)"/>
+    <text x="64" y="230" font-size="20" fill="#aab3d4">Runs 100% locally on a laptop — measured, not demoed.</text>
+    <text x="64" y="262" font-size="16" fill="#6f7aa3">Python · Ollama · LangGraph · Playwright · NumPy</text>
+
+    <!-- how the projects relate: RAG is reused by the multi-agent pipeline; all share one local model -->
+    <g transform="translate(800 62)">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#7c9cff"/>
+        </marker>
+      </defs>
+      <!-- shared local model links -->
+      <path d="M110 76 L 214 152" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <path d="M130 178 L 196 178" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <path d="M271 76 L 271 152" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <!-- RAG reused as tool -->
+      <path d="M130 50 L 192 50" stroke="#7c9cff" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="161" y="40" text-anchor="middle" font-size="11" fill="#7c9cff">tool</text>
+
+      <rect x="0" y="24" width="130" height="52" rx="12" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.7"/>
+      <text x="65" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">01 · RAG</text>
+      <text x="65" y="66" text-anchor="middle" font-size="12" fill="#aab3d4">MRR 0.898</text>
+
+      <rect x="196" y="24" width="150" height="52" rx="12" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.7"/>
+      <text x="271" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">02 · Multi-agent</text>
+      <text x="271" y="66" text-anchor="middle" font-size="12" fill="#aab3d4">planner → judge</text>
+
+      <rect x="0" y="152" width="130" height="52" rx="12" fill="#1d2446" stroke="#3ee0b0" stroke-opacity="0.7"/>
+      <text x="65" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">03 · Browser</text>
+      <text x="65" y="194" text-anchor="middle" font-size="12" fill="#aab3d4">code guardrails</text>
+
+      <rect x="196" y="152" width="150" height="52" rx="12" fill="#0f1430" stroke="url(#accent)" stroke-width="1.5"/>
+      <text x="271" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#3ee0b0">Local LLM</text>
+      <text x="271" y="194" text-anchor="middle" font-size="12" fill="#aab3d4">Ollama · 3B · no API</text>
+    </g>
+  </g>
+</svg>

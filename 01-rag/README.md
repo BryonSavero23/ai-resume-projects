@@ -1,3 +1,5 @@
+<p align="center"><a href="../">🏠 Portfolio</a> · <b>01 · RAG</b> · <a href="../02-multi-agent/">02 · Multi-agent</a> · <a href="../03-browser-agent/">03 · Browser agent</a></p>
+
 # Employment Act RAG — local, cited, evaluated
 
 Ask plain-English questions about **Malaysia's Employment Act 1955** (as amended to 1 Jan 2023)

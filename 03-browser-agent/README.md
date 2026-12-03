@@ -1,3 +1,5 @@
+<p align="center"><a href="../">🏠 Portfolio</a> · <a href="../01-rag/">01 · RAG</a> · <a href="../02-multi-agent/">02 · Multi-agent</a> · <b>03 · Browser agent</b></p>
+
 # Browser agent — goal → navigate → done (local, Playwright + Ollama)
 
 Give it a goal in plain English (*"Find the free AI Agents course and open Unit 1"*); it drives a

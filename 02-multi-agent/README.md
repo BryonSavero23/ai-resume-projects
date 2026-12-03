@@ -1,3 +1,5 @@
+<p align="center"><a href="../">🏠 Portfolio</a> · <a href="../01-rag/">01 · RAG</a> · <b>02 · Multi-agent</b> · <a href="../03-browser-agent/">03 · Browser agent</a></p>
+
 # Multi-agent Employment Act assistant (LangGraph)
 
 Employees rarely ask one clean question. They write *"I'm pregnant, my boss wants me to work on my
