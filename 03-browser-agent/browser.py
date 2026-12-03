@@ -74,9 +74,11 @@ def _select(elements: list[dict], goal: str, limit: int = MAX_ELEMENTS) -> list[
     3. input boxes                                       (search is often the shortcut)
     4. navigation/menu/footer links                      (least useful, often 50+ of them)"""
     gw = _words(goal)
+    if re.search(r"\b(page|next)\b", goal, re.I):     # "page 2" / "next page" -> the pager link
+        gw |= {"next", "»", "›"}
 
     def overlap(e):
-        lw = _words(e["label"])
+        lw = _words(e["label"]) | ({e["label"].strip().lower()} if e["label"].strip() in "»›" else set())
         return len(gw & lw) / max(1, len(lw)) if gw and lw else 0.0
 
     matches = sorted((e for e in elements if overlap(e) > 0), key=overlap, reverse=True)[:15]
@@ -124,6 +126,7 @@ class Browser:
                          else self._pw.chromium.launch(channel=channel, **launch))
         self.page = self._browser.new_page(viewport={"width": 1280, "height": 900})
         self.elements: list[dict] = []
+        self.start_url = ""          # set by the agent; goto() is locked to this site
 
     # ---------------------------------------------------------------- observe
     def observe(self, goal: str = "") -> str:

@@ -10,8 +10,10 @@ Guardrails (all in code — lessons from Project 2):
   * hard step limit; every step logged so a failed run can be debugged
 """
 import json
+import re
 import sys
 import time
+from urllib.parse import urlparse
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -38,7 +40,11 @@ Reply with ONE action as JSON:
 Rules:
 - Only use element numbers that appear in the CURRENT list.
 - Click links. Do NOT make up URLs.
-- When the goal is achieved, or the answer is visible in PAGE TEXT, reply "done" with the answer.
+- Two kinds of goal:
+  * INFORMATION goals ("find the price", "tell me the year"): reply "done" once the answer is visible.
+  * NAVIGATION goals ("open", "go to", "show"): you must CLICK the matching link first. Seeing a link's
+    name is NOT enough. Reply "done" only after the requested page itself is open.
+- Stay on the current website.
 - If an action failed, try something different."""
 
 
@@ -76,9 +82,9 @@ def decide(goal: str, observation: str, run: Run, warning: str = "") -> dict:
     if warning:
         prompt += f"\nWARNING: {warning}\n"
     prompt += (f"\nGOAL (again): {goal}\n"
-               "FIRST check: is the answer to the goal already in RELEVANT LINES or PAGE TEXT, or is the "
-               "goal page already open? If yes, reply with action \"done\" and the answer.\n"
-               "Otherwise choose the single best next action.\nYour next action (JSON):")
+               "Check: if this is an information goal and the answer is in RELEVANT LINES or PAGE TEXT, reply "
+               "\"done\" with the answer. If it is a navigation goal, reply \"done\" only if the URL/TITLE show "
+               "the requested page is open; otherwise click the matching link.\nYour next action (JSON):")
     raw = ask(prompt, system=SYSTEM, json_mode=True)
     try:
         action = json.loads(raw)
@@ -87,6 +93,34 @@ def decide(goal: str, observation: str, run: Run, warning: str = "") -> dict:
     except ValueError:
         action = {"action": "invalid", "raw": raw[:200]}
     return action
+
+
+_NAV_GOAL = re.compile(r"^\s*(open|go|show|navigate|visit|take me)\b|\b(and|then) open\b", re.I)
+
+
+def _site(url: str) -> str:
+    host = urlparse(url if "://" in url else "https://" + url).hostname or ""
+    return ".".join(host.split(".")[-2:])
+
+
+def check_done(goal: str, run: "Run", browser: Browser) -> str:
+    """Code-level gate on the model's "done". Returns an error message, or "" if accepted."""
+    if not _NAV_GOAL.search(goal):
+        return ""                                           # information goal: trust + verify answer later
+    moved = any(not s.result.startswith("ERROR") and s.action.get("action") in ("click", "goto", "type")
+                for s in run.steps)
+    if not moved:
+        return ("this is a navigation goal and you have not opened any page yet — seeing a link is not "
+                "enough. Click the link that matches the goal")
+    if browser.page.url.rstrip("/") == browser.start_url.rstrip("/"):
+        return ("you are still on the start page — the requested page is not open yet. "
+                "Click the link that matches the goal")
+    here = (browser.page.url + " " + browser.page.title()).lower()
+    for n in re.findall(r"\b\d+\b", goal):
+        if not re.search(rf"(?<!\d){n}(?!\d)", here):
+            return (f"the goal mentions '{n}' but the current page (URL: {browser.page.url}) does not — "
+                    f"you are not on the requested page yet. Find and click the link for it")
+    return ""
 
 
 def execute(browser: Browser, a: dict) -> str:
@@ -100,6 +134,9 @@ def execute(browser: Browser, a: dict) -> str:
             browser.type(int(a["id"]), str(a.get("text", "")))
             return f"typed '{a.get('text', '')}' into [{a['id']}]"
         if kind == "goto":
+            if _site(str(a["url"])) != _site(browser.start_url):
+                return (f"ERROR: blocked — {a['url']} is outside the site you were given "
+                        f"({_site(browser.start_url)}). Stay on this website")
             browser.goto(str(a["url"]))
             return f"opened {a['url']}"
         if kind == "scroll":
@@ -123,7 +160,9 @@ def run_agent(goal: str, start_url: str = "https://www.google.com", headless: bo
     browser = browser or Browser(headless=headless)
     run = Run(goal)
     seen: dict[tuple, int] = {}
+    failed: set[str] = set()
     try:
+        browser.start_url = start_url
         browser.goto(start_url)
         for n in range(1, MAX_STEPS + 1):
             t0 = time.time()
@@ -148,13 +187,25 @@ def run_agent(goal: str, start_url: str = "https://www.google.com", headless: bo
                                                "working. Choose a DIFFERENT action.")
 
             if str(action.get("action")).lower() == "done":
+                problem = check_done(goal, run, browser)
+                if problem:                                 # GATE: reject premature "done"
+                    run.steps.append(Step(n, url, action, f"ERROR: not done — {problem}", time.time() - t0))
+                    if verbose:
+                        print(f"  {n:>2}. ✗ 'done' rejected: {problem[:90]}")
+                    continue
                 run.answer, run.status = str(action.get("answer", "")), "done"
                 run.steps.append(Step(n, url, action, "done", time.time() - t0))
                 if verbose:
                     print(f"  {n:>2}. DONE ({time.time() - t0:.0f}s) — {action.get('thought', '')[:90]}")
                 break
 
-            result = execute(browser, action)
+            akey = json.dumps({k: v for k, v in action.items() if k not in ("thought",)}, sort_keys=True)
+            if akey in failed and action.get("action") in ("goto", "click", "type"):
+                result = "ERROR: you already tried exactly this and it failed — do something different"
+            else:
+                result = execute(browser, action)
+                if result.startswith("ERROR") and action.get("action") in ("goto", "click", "type"):
+                    failed.add(akey)
             run.steps.append(Step(n, url, action, result, time.time() - t0))
             if verbose:
                 print(f"  {n:>2}. {result}  ({time.time() - t0:.0f}s)\n      thought: {str(action.get('thought', ''))[:100]}")
