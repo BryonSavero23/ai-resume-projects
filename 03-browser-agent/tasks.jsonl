@@ -1,0 +1,8 @@
+{"id": "books-price", "start": "https://books.toscrape.com", "goal": "Find the price of the book 'Sharp Objects'.", "answer_contains": ["47.82"]}
+{"id": "books-category", "start": "https://books.toscrape.com", "goal": "Open the 'Travel' book category.", "url_contains": ["travel"]}
+{"id": "books-page2", "start": "https://books.toscrape.com", "goal": "Go to page 2 of the book catalogue.", "url_contains": ["page-2"]}
+{"id": "quotes-tag", "start": "https://quotes.toscrape.com", "goal": "Show the quotes tagged 'love'.", "url_contains": ["/tag/love"]}
+{"id": "quotes-next", "start": "https://quotes.toscrape.com", "goal": "Go to the next page of quotes.", "url_contains": ["/page/2"]}
+{"id": "quotes-author", "start": "https://quotes.toscrape.com", "goal": "Open Albert Einstein's author page and tell me the year he was born.", "url_contains": ["Albert-Einstein"], "answer_contains": ["1879"]}
+{"id": "wiki-search", "start": "https://en.wikipedia.org", "goal": "Search Wikipedia for Kuala Lumpur, open its article, and tell me which country it is the capital of.", "url_contains": ["Kuala_Lumpur"], "answer_contains": ["Malaysia"]}
+{"id": "hf-agents-course", "start": "https://huggingface.co/learn", "goal": "Find the free AI Agents course and open Unit 1.", "url_contains": ["agents-course/unit1"]}
