@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Architecture: RAG, multi-agent and browser agent projects sharing one local LLM">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8b95c9"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3ee0b0"/></marker><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#151a33"/></linearGradient><linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c9cff"/><stop offset="1" stop-color="#3ee0b0"/></linearGradient></defs>
+<rect width="1200" height="560" rx="18" fill="url(#bg)"/>
+<g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect x="250" y="30" width="920" height="140" rx="14" fill="#ffffff" fill-opacity="0.025" stroke="#7c9cff" stroke-opacity="0.35"/><text x="270" y="54" font-size="13" font-weight="700" letter-spacing="1.5" fill="#7c9cff">01 · RAG</text>
+<rect x="250" y="195" width="920" height="190" rx="14" fill="#ffffff" fill-opacity="0.025" stroke="#c792ea" stroke-opacity="0.35"/><text x="270" y="219" font-size="13" font-weight="700" letter-spacing="1.5" fill="#c792ea">02 · MULTI-AGENT (LangGraph)</text>
+<rect x="250" y="410" width="920" height="125" rx="14" fill="#ffffff" fill-opacity="0.025" stroke="#3ee0b0" stroke-opacity="0.35"/><text x="270" y="434" font-size="13" font-weight="700" letter-spacing="1.5" fill="#3ee0b0">03 · BROWSER AGENT</text>
+<rect x="30" y="215" width="180" height="120" rx="14" fill="#0f1430" stroke="url(#ac)" stroke-width="1.6"/>
+<text x="120" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#3ee0b0">llm.py</text>
+<text x="120" y="276" text-anchor="middle" font-size="12" fill="#aab3d4">Ollama (local)</text>
+<text x="120" y="294" text-anchor="middle" font-size="12" fill="#aab3d4">llama3.2:3b · chat</text>
+<text x="120" y="312" text-anchor="middle" font-size="12" fill="#aab3d4">nomic-embed-text</text>
+<path d="M210 245 C 232 245, 232 100, 248 100" fill="none" stroke="#3ee0b0" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<path d="M210 275 L 248 275" fill="none" stroke="#3ee0b0" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<path d="M210 305 C 232 305, 232 472, 248 472" fill="none" stroke="#3ee0b0" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<path d="M275 78 v40 a55.0 8 0 0 0 110 0 v-40" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.8"/><ellipse cx="330.0" cy="78" rx="55.0" ry="8" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.8"/><text x="330.0" y="96.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Act PDF</text><text x="330.0" y="114.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">127 pages</text>
+<rect x="420" y="70" width="130" height="56" rx="10" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.8"/><text x="485.0" y="92.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">chunker</text><text x="485.0" y="110.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">section-aware</text>
+<path d="M585 78 v40 a60.0 8 0 0 0 120 0 v-40" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.8"/><ellipse cx="645.0" cy="78" rx="60.0" ry="8" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.8"/><text x="645.0" y="96.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">index</text><text x="645.0" y="114.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">166 vectors</text>
+<rect x="745" y="92" width="130" height="56" rx="10" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.8"/><text x="810.0" y="114.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">retrieve</text><text x="810.0" y="132.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">cosine top-5</text>
+<rect x="910" y="92" width="140" height="56" rx="10" fill="#1d2446" stroke="#3ee0b0" stroke-opacity="0.8"/><text x="980.0" y="114.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">cited answer</text><text x="980.0" y="132.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">[Section 60FA]</text>
+<rect x="745" y="38" width="130" height="34" rx="10" fill="#141a38" stroke="#7c9cff" stroke-opacity="0.8"/><text x="810.0" y="60.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">question</text>
+<path d="M385 98 L 418 98" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M550 98 L 583 98" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M705 105 C 725 105, 725 120, 743 120" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M810 72 L 810 90" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M875 120 L 908 120" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1062" y="58" text-anchor="end" font-size="12" fill="#aab3d4">Hit@5 100% · MRR 0.898</text>
+<rect x="275" y="262" width="120" height="56" rx="10" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.8"/><text x="335.0" y="284.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">planner</text><text x="335.0" y="302.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">grounded split</text>
+<rect x="450" y="222" width="120" height="40" rx="10" fill="#241d46" stroke="#c792ea" stroke-opacity="0.8"/><text x="510.0" y="247.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">worker</text>
+<rect x="450" y="270" width="120" height="40" rx="10" fill="#241d46" stroke="#c792ea" stroke-opacity="0.8"/><text x="510.0" y="295.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">worker</text>
+<rect x="450" y="318" width="120" height="40" rx="10" fill="#241d46" stroke="#c792ea" stroke-opacity="0.8"/><text x="510.0" y="343.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">worker</text>
+<rect x="630" y="262" width="140" height="56" rx="10" fill="#1d2446" stroke="#7c9cff" stroke-opacity="0.8"/><text x="700.0" y="284.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">synthesizer</text><text x="700.0" y="302.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">one cited reply</text>
+<path d="M890.0 250 L950 290.0 L890.0 330 L830 290.0 Z" fill="#1d2446" stroke="#c792ea" stroke-opacity="0.8"/><text x="890.0" y="295.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">judge</text>
+<rect x="1010" y="262" width="140" height="56" rx="10" fill="#1d2446" stroke="#3ee0b0" stroke-opacity="0.8"/><text x="1080.0" y="284.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">answer</text><text x="1080.0" y="302.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">or warning</text>
+<path d="M395 282 C 420 282, 420 242, 448 242" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M395 290 L 448 290" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M395 298 C 420 298, 420 338, 448 338" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M570 242 C 600 242, 600 282, 628 282" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M570 290 L 628 290" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M570 338 C 600 338, 600 298, 628 298" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M770 290 L 828 290" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M950 290 L 1008 290" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M890 315 C 890 368, 700 368, 700 320" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="800" y="362" text-anchor="middle" font-size="11.5" fill="#c792ea">fail → retry with feedback</text>
+<text x="890" y="246" text-anchor="middle" font-size="11" fill="#aab3d4">4 code checks + 1 LLM check</text>
+<path d="M980 148 C 980 190, 552 180, 552 220" fill="none" stroke="#3ee0b0" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#g)"/>
+<rect x="700" y="160" width="150" height="22" rx="11" fill="#0f1430" stroke="#3ee0b0" stroke-opacity="0.6"/>
+<text x="775" y="175" text-anchor="middle" font-size="12" font-weight="600" fill="#3ee0b0">reused as a tool</text>
+<rect x="300" y="450" width="150" height="56" rx="10" fill="#1d2446" stroke="#3ee0b0" stroke-opacity="0.8"/><text x="375.0" y="472.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">observe</text><text x="375.0" y="490.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">page → text</text>
+<rect x="520" y="450" width="150" height="56" rx="10" fill="#1d2446" stroke="#3ee0b0" stroke-opacity="0.8"/><text x="595.0" y="472.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">think</text><text x="595.0" y="490.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">one JSON action</text>
+<rect x="740" y="450" width="150" height="56" rx="10" fill="#1d2446" stroke="#3ee0b0" stroke-opacity="0.8"/><text x="815.0" y="472.0" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">act</text><text x="815.0" y="490.0" text-anchor="middle" font-size="11.5" fill="#aab3d4">click · type · done</text>
+<path d="M450 478 L 518 478" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M670 478 L 738 478" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M815 506 C 815 528, 375 528, 375 508" fill="none" stroke="#8b95c9" stroke-opacity="0.9" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1040" y="466" text-anchor="middle" font-size="12" font-weight="600" fill="#3ee0b0">guardrails (code)</text>
+<text x="1040" y="486" text-anchor="middle" font-size="11.5" fill="#aab3d4">done-gate · domain lock</text>
+<text x="1040" y="503" text-anchor="middle" font-size="11.5" fill="#aab3d4">loop detection · 12-step cap</text>
+</g></svg>

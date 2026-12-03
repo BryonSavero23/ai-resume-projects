@@ -10,13 +10,13 @@ splits the message, researches each part in parallel, writes one cited reply, an
 returning. Fully local (Ollama, `llama3.2:3b`).
 
 ```mermaid
-graph TD
-    START([question]) --> planner
-    planner -.Send x N.-> worker
-    worker --> synthesizer
-    synthesizer --> judge
-    judge -.pass / out of retries.-> END([answer])
-    judge -.fail + feedback.-> synthesizer
+flowchart TD
+    Q(["question"]) --> PL["planner"]
+    PL -.->|"Send x N"| W["worker (RAG)"]
+    W --> SY["synthesizer"]
+    SY --> JU{"judge"}
+    JU -.->|"pass, or out of retries"| A(["answer"])
+    JU -.->|"fail + feedback"| SY
 ```
 
 | Agent | LLM calls | Job | Failure handling |

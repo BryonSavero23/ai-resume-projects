@@ -87,28 +87,9 @@ The same model **without retrieval** answered *"2 days"* — confidently wrong. 
 
 ## 🧩 How they fit together
 
-```mermaid
-flowchart LR
-    subgraph P1["01 · RAG"]
-        PDF[(Employment Act<br/>PDF)] --> CH[section-aware<br/>chunker] --> IDX[(embeddings<br/>index)]
-        Q1([question]) --> RET[retrieve top-5] --> GEN[cited answer]
-        IDX --> RET
-    end
-
-    subgraph P2["02 · Multi-agent (LangGraph)"]
-        PL[planner] --> W1[worker] & W2[worker] & W3[worker]
-        W1 & W2 & W3 --> SY[synthesizer] --> JU{judge}
-        JU -- fail --> SY
-    end
-
-    subgraph P3["03 · Browser agent"]
-        OB[observe page<br/>as text] --> TH[think:<br/>JSON action] --> AC[act] --> OB
-    end
-
-    GEN -. reused as tool .-> W1
-    LLM[["llm.py<br/>Ollama · llama3.2:3b<br/>nomic-embed-text"]]
-    LLM -.-> P1 & P2 & P3
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="Architecture: the RAG pipeline is reused as a tool by the multi-agent pipeline; all three projects share one local LLM through llm.py" width="100%">
+</p>
 
 All three share one tiny wrapper, [`llm.py`](llm.py): `ask()` and `embed()` over a local Ollama server.
 Switching every project to a bigger model is a one-line change in `.env`.
