@@ -24,8 +24,8 @@ from browser import Browser  # noqa: E402
 MAX_STEPS = 12
 
 SYSTEM = """You control a web browser to complete the user's goal. Each turn you see the current page:
-its URL, a numbered list of clickable/typable ELEMENTS (the most relevant ones; "(menu)" marks
-navigation links), and the start of the page text. "scroll" reveals more elements further down.
+its URL, RELEVANT LINES (page text that matches the goal), a numbered list of clickable/typable
+ELEMENTS ("(menu)" marks navigation links), and the start of the page text.
 
 Reply with ONE action as JSON:
   {"thought": "<short reasoning>", "action": "click",  "id": <element number>}
@@ -37,7 +37,7 @@ Reply with ONE action as JSON:
 
 Rules:
 - Only use element numbers that appear in the CURRENT list.
-- Prefer clicking links over guessing URLs.
+- Click links. Do NOT make up URLs.
 - When the goal is achieved, or the answer is visible in PAGE TEXT, reply "done" with the answer.
 - If an action failed, try something different."""
 
@@ -75,7 +75,10 @@ def decide(goal: str, observation: str, run: Run, warning: str = "") -> dict:
               f"CURRENT PAGE:\n{observation}\n")
     if warning:
         prompt += f"\nWARNING: {warning}\n"
-    prompt += "\nYour next action (JSON):"
+    prompt += (f"\nGOAL (again): {goal}\n"
+               "FIRST check: is the answer to the goal already in RELEVANT LINES or PAGE TEXT, or is the "
+               "goal page already open? If yes, reply with action \"done\" and the answer.\n"
+               "Otherwise choose the single best next action.\nYour next action (JSON):")
     raw = ask(prompt, system=SYSTEM, json_mode=True)
     try:
         action = json.loads(raw)

@@ -94,6 +94,25 @@ def _select(elements: list[dict], goal: str, limit: int = MAX_ELEMENTS) -> list[
     return sorted(chosen, key=lambda e: e["id"])     # back to page order for readability
 
 
+def _relevant_lines(raw_text: str, goal: str, k: int = 6) -> list[str]:
+    """Lines of page text that share words with the goal — so a small model doesn't have to
+    dig '£47.82' out of 1,200 characters of text."""
+    gw = _words(goal)
+    if not gw:
+        return []
+    scored, seen = [], set()
+    for line in raw_text.splitlines():
+        line = " ".join(line.split())
+        if not (3 <= len(line) <= 200) or line in seen:
+            continue
+        seen.add(line)
+        hits = len(gw & _words(line))
+        if hits:
+            scored.append((hits, len(scored), line))
+    best = sorted(scored, key=lambda x: (-x[0], x[1]))[:k]
+    return [l for _, _, l in sorted(best, key=lambda x: x[1])]     # keep page order
+
+
 class Browser:
     def __init__(self, headless: bool = False, slow_mo: int = 300):
         # channel: use a browser that's already installed (Edge on Windows) so nothing
@@ -114,9 +133,13 @@ class Browser:
             pass
         all_elements = self.page.evaluate(_SCAN)
         self.elements = _select(all_elements, goal)
-        text = " ".join(self.page.evaluate(_TEXT).split())[:MAX_TEXT_CHARS]
-        lines = [f"URL: {self.page.url}", f"TITLE: {self.page.title()}", "",
-                 f"ELEMENTS ({len(self.elements)} of {len(all_elements)} shown):"]
+        raw = self.page.evaluate(_TEXT)
+        text = " ".join(raw.split())[:MAX_TEXT_CHARS]
+        relevant = _relevant_lines(raw, goal)
+        lines = [f"URL: {self.page.url}", f"TITLE: {self.page.title()}", ""]
+        if relevant:
+            lines += ["RELEVANT LINES (page text matching the goal):"] + [f"  - {l}" for l in relevant] + [""]
+        lines += [f"ELEMENTS ({len(self.elements)} of {len(all_elements)} shown):"]
         lines += [f"[{e['id']}] {e['kind']}: {e['label']}" + ("  (menu)" if e["chrome"] else "")
                   for e in self.elements]
         lines += ["", f"PAGE TEXT (start): {text}"]
@@ -152,13 +175,21 @@ class Browser:
     def goto(self, url: str):
         if not url.startswith("http"):
             url = "https://" + url
-        self.page.goto(url, wait_until="domcontentloaded", timeout=20_000)
+        resp = self.page.goto(url, wait_until="domcontentloaded", timeout=20_000)
+        if resp is not None and resp.status >= 400:
+            raise ValueError(f"page not found (HTTP {resp.status}) at {url} — "
+                             "do not guess URLs; click links or use the site's own search box")
 
     def back(self):
         self.page.go_back(wait_until="domcontentloaded", timeout=10_000)
 
     def scroll(self):
+        before = self.page.evaluate("window.scrollY")
         self.page.mouse.wheel(0, 800)
+        self.page.wait_for_timeout(300)
+        if self.page.evaluate("window.scrollY") == before:
+            raise ValueError("already at the bottom of the page — there is nothing more to see. "
+                             "If the answer is in RELEVANT LINES or PAGE TEXT, reply done")
 
     def close(self):
         try:
